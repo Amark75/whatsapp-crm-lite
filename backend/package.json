@@ -9,7 +9,7 @@
     "db:init": "node src/scripts/initDb.js",
     "seed": "node src/scripts/seedAdmin.js",
     "seed:demo": "node src/scripts/seedDemo.js",
-    "test": "node --test --test-concurrency=1 \"tests/*.test.js\""
+    "test": "node --test --test-concurrency=1 tests/api.test.js"
   },
   "license": "MIT",
   "dependencies": {
