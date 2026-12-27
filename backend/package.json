@@ -1,0 +1,29 @@
+{
+  "name": "whatsapp-crm-backend",
+  "version": "1.0.0",
+  "description": "Lightweight WhatsApp CRM: leads, conversations, follow-ups, pipeline stats (WhatsApp Cloud API webhook)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node src/scripts/initDb.js",
+    "seed": "node src/scripts/seedAdmin.js",
+    "seed:demo": "node src/scripts/seedDemo.js",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.9.7",
+    "node-cron": "^4.6.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

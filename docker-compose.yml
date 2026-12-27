@@ -1,0 +1,17 @@
+# Optional: a local MySQL for development.   Start: docker compose up -d     Stop: docker compose down
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: wa_crm-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pw
+      MYSQL_DATABASE: wa_crm
+      MYSQL_USER: crm_user
+      MYSQL_PASSWORD: change_me
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+volumes:
+  mysql_data:

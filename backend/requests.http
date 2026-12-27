@@ -1,0 +1,60 @@
+# Test the API from inside VS Code.
+# 1) Install the VS Code extension "REST Client" (publisher: Huachao Mao).
+# 2) Start the API (npm run dev) and run `npm run seed:demo` once.
+# 3) Click "Send Request" above each ### block, from top to bottom.
+
+@host = http://localhost:4000
+
+### 1. Login (the response contains a token)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "staff@demo.com",
+  "password": "Demo@12345"
+}
+
+### The token from the login response is reused below
+@token = {{login.response.body.token}}
+
+### 2. List contacts (leads)
+GET {{host}}/api/contacts
+Authorization: Bearer {{token}}
+
+### 3. Filter leads by stage
+GET {{host}}/api/contacts?stage=contacted
+Authorization: Bearer {{token}}
+
+### 4. One contact with its messages and follow-ups (change the id if needed)
+GET {{host}}/api/contacts/1
+Authorization: Bearer {{token}}
+
+### 5. Follow-ups that are due now
+GET {{host}}/api/followups?due=true
+Authorization: Bearer {{token}}
+
+### 6. Pipeline statistics (stages, sources, conversion rate)
+GET {{host}}/api/stats/pipeline
+Authorization: Bearer {{token}}
+
+### 7. Create a new lead
+POST {{host}}/api/contacts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test Lead",
+  "phone": "+91 98765 43299",
+  "source": "instagram",
+  "optIn": true
+}
+
+### 8. Move a lead to another stage
+PATCH {{host}}/api/contacts/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "stage": "trial_booked"
+}
