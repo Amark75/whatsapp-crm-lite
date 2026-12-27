@@ -1,0 +1,2 @@
+*.js linguist-language=JavaScript
+backend/package-lock.json linguist-generated=true
